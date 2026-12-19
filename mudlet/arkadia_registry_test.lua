@@ -111,7 +111,7 @@ R.command(P,"import","");assert(#queue==0)
 R.admin=true
 R.command(P,"import","")
 local imp=queue[1].data.params.data
-assert(#imp==3 and imp[1].name=="Nera" and not imp[1].enemy and not imp[1].room_id and not imp[1].note and not imp[1]._row_id)
+assert(#imp==3 and imp[1].name=="Nera" and not imp[1].enemy and imp[1].room_id==333 and not imp[1].note and not imp[1]._row_id)
 respond("import",{added=1,invalid=0})
 respond("state",{revision=5,next=-1,items={edit,second}})
 assert(added==1 and updates==2)

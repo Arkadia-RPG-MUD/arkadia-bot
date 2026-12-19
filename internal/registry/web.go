@@ -97,7 +97,18 @@ func (s *Service) change(lg bool, f url.Values) error {
 	action := f.Get("action")
 	if !lg {
 		id := number(f.Get("id"), 0)
-		p := Profile{Identity{f.Get("name"), f.Get("short")}, f.Get("title"), f.Get("guild")}
+		p := Profile{Identity: Identity{Name: f.Get("name"), Short: f.Get("short")}, Title: f.Get("title"), Guild: f.Get("guild")}
+		if action == "save" && f.Has("room_id") {
+			raw := strings.TrimSpace(f.Get("room_id"))
+			if raw != "" {
+				p.RoomID = number(raw, 0)
+				if p.RoomID < 1 || p.RoomID > 2147483647 {
+					return errors.New("ID lokacji musi być liczbą od 1 do 2147483647.")
+				}
+			} else if id > 0 && id <= len(n.People) && n.People[id-1].RoomID != 0 {
+				p.RoomID = -1
+			}
+		}
 		if action != "save" && action != "archive" {
 			return errors.New("Nieznana operacja.")
 		}

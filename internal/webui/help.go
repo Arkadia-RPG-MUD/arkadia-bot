@@ -64,9 +64,9 @@ Wybor imienia i usuwanie listu na WWW /lg.`},
 		{"bp", `Baza postaci:
 /bp [fraza] - szukaj po imieniu, opisie, tytule lub gildii
 /bp sync - pobierz i zastosuj pelna baze serwera
-/bp import - tylko admin, wyslij brakujace imiona, opisy, tytuly i gildie
+/bp import - tylko admin, wyslij brakujace postacie i ID lokacji przedstawienia
 /bp on | off | status | help
-Edycja na WWW /bp. Notatki, wrogowie i lokacje pozostaja lokalne.`},
+Edycja na WWW /bp. ID lokacji przedstawienia jest wspolne. Notatki i wrogowie pozostaja lokalni.`},
 		{"mob", `Mob Tracker:
 /bot mob help
 /bot mob on

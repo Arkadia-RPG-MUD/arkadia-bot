@@ -24,8 +24,10 @@ type Identity struct {
 }
 type Profile struct {
 	Identity
-	Title string `json:"title"`
-	Guild string `json:"guild"`
+	// Zero preserves a legacy local value. -1 explicitly clears it in Mudlet.
+	RoomID int    `json:"room_id,omitempty"`
+	Title  string `json:"title"`
+	Guild  string `json:"guild"`
 }
 type Person struct {
 	Profile
@@ -141,7 +143,7 @@ func (p *Profile) prepare() bool {
 	p.Short = norm(p.Short)
 	p.Title = clean(p.Title)
 	p.Guild = strings.ToUpper(strings.TrimSpace(p.Guild))
-	if !words(p.Name, 64) || strings.Contains(p.Name, " ") || !words(p.Short, 160) || !text(p.Title, 320) || (p.Guild != "" && !slices.Contains(guilds, p.Guild)) {
+	if p.RoomID < -1 || p.RoomID > 2147483647 || !words(p.Name, 64) || strings.Contains(p.Name, " ") || !words(p.Short, 160) || !text(p.Title, 320) || (p.Guild != "" && !slices.Contains(guilds, p.Guild)) {
 		return false
 	}
 	first, n := utf8.DecodeRuneInString(p.Name)
@@ -355,39 +357,106 @@ func (s *Service) importPeople(rows []Profile) (int, int, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	n := s.current.state
-	known := map[string]bool{}
+	known := make(map[string]int, len(n.People))
 	for _, p := range n.People {
-		known[p.key()] = true
 		for _, prev := range p.Previous {
-			known[prev.key()] = true
+			known[prev.key()] = -1
 		}
 	}
-	added, invalid := 0, 0
+	for _, p := range n.People {
+		known[p.key()] = p.ID
+	}
+	added, invalid, filled := 0, 0, 0
+	n.People = slices.Clone(n.People)
 	for _, p := range rows {
 		if !p.prepare() {
 			invalid++
 			continue
 		}
 		k := p.key()
-		if known[k] {
+		if id := known[k]; id != 0 {
+			// A repeated import may fill a missing room on a v0.11.0 record.
+			// Never undo a web correction, an explicit clear or an archive.
+			if id > 0 && p.RoomID > 0 {
+				old := &n.People[id-1]
+				if !old.Archived && old.RoomID == 0 {
+					old.RoomID, old.Version = p.RoomID, n.BP+1
+					filled++
+				}
+			}
 			continue
 		}
 		if len(n.People) >= 50000 {
 			return 0, 0, errors.New("Limit postaci.")
 		}
-		if added == 0 {
-			n.People = slices.Clone(n.People)
-		}
-		n.People = append(n.People, Person{Profile: p, ID: len(n.People) + 1, Version: n.BP + 1})
-		known[k] = true
+		known[k] = len(n.People) + 1
+		n.People = append(n.People, Person{Profile: p, ID: known[k], Version: n.BP + 1})
 		added++
 	}
-	if added == 0 {
+	if added+filled == 0 {
 		return 0, invalid, nil
 	}
 	n.BP++
-	n.LG++
+	if added > 0 {
+		n.LG++
+	}
 	return added, invalid, s.save(n)
+}
+
+// An introduction updates only the room of an existing character. A name
+// without a description must identify exactly one active profile.
+func (s *Service) introduce(p Profile) (int, error) {
+	nameOnly := clean(p.Short) == ""
+	if nameOnly {
+		p.Short = "unknown"
+	}
+	if p.RoomID < 1 || !p.prepare() {
+		return 0, errors.New("Nieprawidlowe dane przedstawienia.")
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	n := s.current.state
+	id := 0
+	replaced := false
+	for _, other := range n.People {
+		if !nameOnly {
+			for _, prev := range other.Previous {
+				if strings.EqualFold(prev.Name, p.Name) && prev.Short == p.Short {
+					replaced = true
+				}
+			}
+		}
+		if !strings.EqualFold(other.Name, p.Name) || (!nameOnly && other.Short != p.Short) {
+			continue
+		}
+		if other.Archived {
+			replaced = true
+			continue
+		}
+		if id != 0 {
+			return n.BP, nil
+		}
+		id = other.ID
+	}
+	if id == 0 {
+		if nameOnly || replaced {
+			return n.BP, nil
+		}
+		if len(n.People) >= 50000 {
+			return 0, errors.New("Limit postaci.")
+		}
+		n.People = append(slices.Clone(n.People), Person{Profile: p, ID: len(n.People) + 1, Version: n.BP + 1})
+		n.LG++
+	} else {
+		if n.People[id-1].RoomID == p.RoomID {
+			return n.BP, nil
+		}
+		n.People = slices.Clone(n.People)
+		n.People[id-1].RoomID = p.RoomID
+		n.People[id-1].Version = n.BP + 1
+	}
+	n.BP++
+	return n.BP, s.save(n)
 }
 
 // An archived person stays out of sync and search. Local records are never deleted.
@@ -398,6 +467,9 @@ func (n *state) edit(id int, profile Profile, archive bool) (int, error) {
 	p := Person{Profile: profile, ID: id, Version: n.BP + 1, Archived: archive}
 	if id != 0 {
 		old := n.People[id-1]
+		if p.RoomID == 0 {
+			p.RoomID = old.RoomID
+		}
 		if archive {
 			p.Profile = old.Profile
 		}

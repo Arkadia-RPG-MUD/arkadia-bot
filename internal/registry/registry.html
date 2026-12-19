@@ -27,6 +27,7 @@
       <label>Imię<input name="name" required maxlength="64"></label>
       <label>Opis postaci<input name="short" required maxlength="160" placeholder="np. dziki roznooki elf"></label>
       <label>Tytuł<input name="title" maxlength="320"></label>
+      <label>ID lokacji przedstawienia<input name="room_id" type="number" step="1" min="1" max="2147483647" placeholder="Nieznana"></label>
       <label>Gildia<select name="guild"><option value="">Brak</option>{{range .Guilds}}<option>{{.}}</option>{{end}}</select></label>
     </div>
     <div class="actions"><button class="primary">Dodaj do bazy</button><button type="button" data-cancel>Anuluj</button></div>
@@ -85,17 +86,18 @@
 </tbody></table></div>
 {{else}}
 <div class="table-wrap"><table class="responsive">
-<thead><tr><th>Imię</th><th>Opis</th><th>Tytuł</th><th>Gildia</th>{{if .Admin}}<th>Akcje</th>{{end}}</tr></thead>
+<thead><tr><th>Imię</th><th>Opis</th><th>Tytuł</th><th>Gildia</th><th>ID lokacji przedstawienia</th>{{if .Admin}}<th>Akcje</th>{{end}}</tr></thead>
 <tbody>
 {{range $i,$row:=.People}}
 <tr class="data-row">
  <td><strong>{{.Name}}</strong></td><td data-label="Opis">{{.Short}}</td>
  <td data-label="Tytuł">{{if .Title}}{{.Title}}{{else}}—{{end}}</td>
  <td data-label="Gildia">{{if .Guild}}<span class="pill key">{{.Guild}}</span>{{else}}—{{end}}</td>
+ <td data-label="Lokacja przedstawienia">{{if gt .RoomID 0}}<a href="https://delwing.github.io/arkadia-mapa/?loc={{.RoomID}}" target="_blank" rel="noopener noreferrer">#{{.RoomID}}</a>{{else}}—{{end}}</td>
  {{if $.Admin}}<td class="action-cell"><div class="row-actions"><button type="button" data-open="person-{{.ID}}">{{if .Archived}}Przywróć{{else}}Edytuj{{end}}</button></div></td>{{end}}
 </tr>
 {{if $.Admin}}
-<tr class="editor-row"><td colspan="5"><details id="person-{{.ID}}">
+<tr class="editor-row"><td colspan="6"><details id="person-{{.ID}}">
  <summary>{{if .Archived}}Przywracanie{{else}}Edycja{{end}} · {{.Name}}</summary>
  <form method="post" data-live>
   {{template "csrf" $}}<input type="hidden" name="id" value="{{.ID}}"><input type="hidden" name="action" value="save">
@@ -103,6 +105,7 @@
    <label>Imię<input name="name" required value="{{.Name}}" maxlength="64"></label>
    <label>Opis postaci<input name="short" required value="{{.Short}}" maxlength="160"></label>
    <label>Tytuł<input name="title" value="{{.Title}}" maxlength="320"></label>
+   <label>ID lokacji przedstawienia<input name="room_id" type="number" step="1" min="1" max="2147483647" placeholder="Nieznana" value="{{if gt .RoomID 0}}{{.RoomID}}{{end}}"></label>
    <label>Gildia<select name="guild"><option value="">Brak</option>{{range $.Guilds}}<option {{if eq . $row.Guild}}selected{{end}}>{{.}}</option>{{end}}</select></label>
   </div>
   <p class="muted">Zmiana opisu cofnie powiązania ze starym opisem na listach gończych.</p>
@@ -114,7 +117,7 @@
  </form>{{end}}
 </details></td></tr>
 {{end}}
-{{else}}<tr><td class="empty" colspan="5">Brak postaci w tym widoku.</td></tr>{{end}}
+{{else}}<tr><td class="empty" colspan="6">Brak postaci w tym widoku.</td></tr>{{end}}
 </tbody></table></div>
 {{end}}
 {{if gt .Pages 1}}<nav class="actions" aria-label="Strony wyników">

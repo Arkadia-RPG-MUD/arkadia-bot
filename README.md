@@ -1,6 +1,12 @@
-# Arkadia Bot — framework gildii v0.11.0
+# Arkadia Bot — framework gildii v0.11.1
 
 Samodzielny serwer Go 1.23+, Linux/Ubuntu. Jeden proces obsługuje WWW, Discord i Mudlet. Bez zależności Go spoza standardowej biblioteki i bez osobnej usługi bazy danych. Radar używa oryginalnej mapy DAT Delwinga i jego bibliotek przeglądarkowych. Bez Node.js, npm i konwersji na serwerze.
+
+## v0.11.1 — Lokalizacja przedstawienia postaci
+
+BP zapamiętuje ID lokacji mappera w chwili przedstawienia, zanim ArkadiaScripts opóźni zapis. Kolejne przedstawienie z prawidłowym ID aktualizuje wspólny wpis. Nowa para imienia i opisu zakłada postać. Samo imię wystarczy tylko przy jednym pasującym aktywnym wpisie. Brak ID pozostawia dane bez zmian.
+
+Na WWW w **Baza postaci → Edytuj** administrator może zmienić ID lub wyczyścić zapisaną lokację. Kliknięcie numeru otwiera mapę. Po aktualizacji z v0.11.0 wykonaj raz `/bp import` z konta administratora, aby uzupełnić brakujące lokacje z pola `room_id` ArkadiaScripts. Starsze wpisy mogą zawierać miejsce ostatniej edycji, więc w razie potrzeby popraw je na WWW. Import zachowuje znane i ręcznie wyczyszczone wartości. Aktualizacja wymaga nowego serwera i pakietu Mudleta.
 
 ## v0.11.0 — Listy gończe i baza postaci
 
@@ -48,11 +54,11 @@ Na WWW otwórz **Listy gończe → Przypisz imię**. Wybierz właściwą sugesti
 | Polecenie w Mudlecie | Działanie |
 | --- | --- |
 | `/bp`, `/bp Mira`, `/bp WKS` | Wyszukuje po imieniu, opisie, tytule i gildii. Pokazuje do 25 wyników. |
-| `/bp import` | Wysyła z profilu administratora tylko imiona, opisy, tytuły i gildie, w partiach po 200. Serwer przyjmuje wyłącznie brakujące pary. |
+| `/bp import` | Wysyła z profilu administratora imiona, opisy, tytuły, gildie oraz znane ID lokacji w partiach po 200. Serwer dodaje brakujące pary i uzupełnia nieznane ID. |
 | `/bp sync` | Ponownie pobiera całą bazę i stosuje dane serwera w `scripts.people.db.people`. |
 | `/bp on`, `/bp off`, `/bp status`, `/bp help` | Auto-start, stan i pomoc. |
 
-Administrator edytuje postacie na WWW w **Bazie postaci**. ArkadiaBot jest źródłem aktualnych danych. Wspólne pola obejmują imię, opis, tytuł i gildię. Usunięcie tytułu lub gildii w formularzu czyści też lokalną wartość po synchronizacji. Notatki, oznaczenie wroga i ostatnia lokacja zostają w profilu. Nowe postacie otrzymują lokalnie nieznaną lokację. BP korzysta z numerów gildii z ArkadiaScripts. BK i PE mają wspólny kod 9, który przy imporcie jest zapisywany jako BK.
+Administrator edytuje postacie na WWW w **Bazie postaci**. ArkadiaBot jest źródłem aktualnych danych. Wspólne pola obejmują imię, opis, tytuł, gildię i ID lokacji przedstawienia. Usunięcie tytułu lub gildii w formularzu czyści też lokalną wartość po synchronizacji. Notatki i oznaczenie wroga zostają w profilu. Brak lokacji w starszym wpisie serwera zachowuje lokalną wartość. BP korzysta z numerów gildii z ArkadiaScripts. BK i PE mają wspólny kod 9, który przy imporcie jest zapisywany jako BK.
 
 Para imię i opis rozróżnia imienników i postacie o podobnym wyglądzie. Przy zmianie imienia lub opisu bot zapamiętuje do 12 wcześniejszych par, aby odnaleźć właściwy wpis w Mudlecie. Nowy opis cofa potwierdzenia przy starym opisie. Archiwizacja wyłącza postać ze wspólnej listy i dalszych aktualizacji, pozostawiając kopie w profilach. Przywracanie jest dostępne w archiwum WWW. Samo logowanie nie wysyła lokalnej bazy do serwera.
 

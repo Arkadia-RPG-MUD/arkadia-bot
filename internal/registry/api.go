@@ -102,6 +102,15 @@ func (m module) Execute(ctx context.Context, r core.Request) (any, error) {
 		}
 		start := sort.Search(len(v.changes), func(i int) bool { return v.changes[i].Version > since })
 		return page(v.changes[start:], v.BP, p)
+	case "introduce":
+		if m.name != "bp" || !strings.HasPrefix(r.Actor, "api/") {
+			return nil, errors.New("Wymagany modul BP i token Mudleta.")
+		}
+		rev, err := s.introduce(Profile{Identity: Identity{Name: p["name"], Short: p["short"]}, Title: p["title"], RoomID: number(p["room_id"], 0)})
+		if err != nil {
+			return nil, err
+		}
+		return map[string]int{"revision": rev}, nil
 	case "scan", "import":
 		if r.Command == "import" && !accounts.AdminContext(ctx) {
 			return nil, errors.New("Import wymaga konta administratora.")

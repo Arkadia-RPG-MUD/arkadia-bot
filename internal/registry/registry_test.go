@@ -30,7 +30,7 @@ func fresh(t *testing.T) *Service {
 	return s
 }
 func person(name string) Profile {
-	return Profile{Identity{name, "dziki roznooki elf"}, "Strażnik", "LE"}
+	return Profile{Identity: Identity{name, "dziki roznooki elf"}, Title: "Strażnik", Guild: "LE"}
 }
 func sample(room int) Scan {
 	return Scan{Source: Source{Room: room, Area: "Brokilon"}, Entries: []Observation{{Description: "Dziki roznooki elf", Reward: Reward{Gold: 4, Copper: 2}, Hints: []string{"Mira", "Ola"}}}}
