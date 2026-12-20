@@ -10,7 +10,7 @@ import (
 
 // "system" uses the Polish server clock, independent of the web display zone
 // and of the two accelerated calendars. Its uptime is in real seconds.
-var systemDate = regexp.MustCompile(`^[a-z]{2,4},\s*([0-9]{1,2})\s+([ivx]+)\s+([0-9]{4}),\s*([0-9]{1,2}):([0-9]{2}):([0-9]{2})$`)
+var systemDate = regexp.MustCompile(`^[a-z]{1,4},\s*([0-9]{1,2})\s+([ivx]+)\s+([0-9]{4}),\s*([0-9]{1,2}):([0-9]{2}):([0-9]{2})$`)
 var systemMonths = [...]string{"", "i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii"}
 var systemUnits = map[string]int64{
 	"dzien": 86400, "dni": 86400,
