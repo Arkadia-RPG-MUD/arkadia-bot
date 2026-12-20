@@ -54,17 +54,16 @@ func (w *WorldView) apocalypse(now int64, zone *time.Location) (string, string) 
 		if start.YearDay() == end.YearDay() && start.Year() == end.Year() {
 			layout = "15:04"
 		}
-		basis := "94–95% · trend z pomiarów"
-		if w.Estimated {
-			basis = "94–95% · szacunek od odrodzenia"
-		}
-		return start.Format("02.01 15:04") + "–" + end.Format(layout), basis
+		return start.Format("02.01 15:04") + "–" + end.Format(layout), "94–95% · średnia od odrodzenia"
 	}
 	if from.Expired || to.Expired {
 		return "Potrzebny nowy pomiar", "Brak aktualnej prognozy"
 	}
 	if from.At > 0 {
-		return "94% ok. " + time.Unix(from.At, 0).In(zone).Format("02.01 15:04"), "Szacunek dla pierwszego progu"
+		return "94% ok. " + time.Unix(from.At, 0).In(zone).Format("02.01 15:04"), "Średnia od odrodzenia"
+	}
+	if w.Rate != nil {
+		return from.Label, "94% · średnia od odrodzenia"
 	}
 	if now >= w.TypicalTo {
 		return "Brak prognozy", "Minęło 15 dni od odrodzenia"

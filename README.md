@@ -1,6 +1,12 @@
-# Arkadia Bot — framework gildii v0.11.1
+# Arkadia Bot — framework gildii v0.11.3
 
 Samodzielny serwer Go 1.23+, Linux/Ubuntu. Jeden proces obsługuje WWW, Discord i Mudlet. Bez zależności Go spoza standardowej biblioteki i bez osobnej usługi bazy danych. Radar używa oryginalnej mapy DAT Delwinga i jego bibliotek przeglądarkowych. Bez Node.js, npm i konwersji na serwerze.
+
+## v0.11.3 — Prognoza Apokalipsy od odrodzenia świata
+
+- **Główna prognoza** w nagłówku WWW, Kalendarzu i na Discordzie korzysta przez cały cykl ze średniego przyrostu Ciemności od restartu. Wartość początkową ustawisz w **Administracja → Ustawienia kalendarza**. Domyślne 5% można zmienić także w trakcie cyklu.
+- **Trend z pomiarów** w Kalendarzu i na Discordzie pokazuje dodatkowo tempo z obserwacji oraz zmianę w punktach procentowych między pierwszym a ostatnim odczytem w oknie do 72 godzin. Krótkotrwały zastój lub spadek nie wyłącza prognozy, jeśli od restartu nastąpił wzrost.
+- **Aktualizacja z v0.11.2** wymaga przebudowania i ponownego uruchomienia serwera. Dotychczasowe pomiary, ustawienia, historia i polecenia Mudleta pozostają bez zmian.
 
 ## v0.11.1 — Lokalizacja przedstawienia postaci
 
@@ -132,7 +138,7 @@ Wejdź w **Administracja → Ustawienia kalendarza → Przypomnienia o świętac
 Po włączeniu Kalendarza wspólny nagłówek WWW pojawia się nad menu i na ekranie logowania. Pokazuje czas Ishtaru i Imperium, ostatnią Apokalipsę, wiek świata, postęp Ciemności i orientacyjny termin kolejnej Apokalipsy. Znak ≈ oznacza czas przybliżony. Terminy rzeczywiste na WWW są wyświetlane w strefie `APP_TZ`, domyślnie Europe/Warsaw.
 
 - **Administracja → Ustawienia kalendarza → Ciemność po odrodzeniu świata** (`/admin/calendar`). Wpisz wartość początkową, np. 4,5 lub 6, i wybierz **Zapisz**. Domyślnie jest to **5%**. Ustawienie dotyczy obu domen. Serwer zapisuje je w `<CALENDAR_FILE>.world.json` także przed pierwszym odczytem. Zachowuje je po restarcie i po kolejnych Apokalipsach. Dane v0.10.12 działają bez migracji.
-- **Pierwszy odczyt.** Przy dodatnim wzroście tempo w punktach procentowych na dobę wynosi `(odczyt % − wartość początkowa %) / czas od odrodzenia do odczytu w dobach`. Termin progu to chwila odczytu powiększona o `(próg − odczyt) / tempo` dób. Wstępny szacunek nie tworzy sztucznych pomiarów. Po zebraniu pomiarów obejmujących co najmniej 6 godzin w ostatnich 72 godzinach serwer przechodzi na regresję z rzeczywistych danych. Zmiana wartości początkowej nie zmienia tego trendu ani historii. Nadal obowiązuje limit świeżości pomiaru wynoszący 6 godzin.
+- **Prognoza od restartu.** Tempo w punktach procentowych na dobę wynosi `(odczyt % − wartość początkowa %) / czas od odrodzenia do odczytu w dobach`. Termin progu to chwila odczytu powiększona o `(próg − odczyt) / tempo` dób. Wymaga to dodatniego przyrostu i odczytu po odrodzeniu. Ustawienie wartości początkowej wpływa na prognozy przez cały cykl, bez dodawania sztucznych pomiarów lub zmiany historii.
 - **Przykład.** Świat odrodził się 10.12.2026 o 09:11:14. Dnia 17.12.2026 o 13:49:46 Ciemność opanowała 56% świata. Przy 5% po odrodzeniu wstępne tempo wynosi 7,09 pkt proc. na dobę. Próg 94% wypada około 22 grudnia o 22:28, a 95% około 23 grudnia o 01:51. Termin 100% jest teoretyczny. Typowe 14–15 dni od odrodzenia pozostaje osobnym punktem odniesienia.
 - **Wiek świata** jest różnicą między bieżącym czasem serwera a datą odrodzenia. Pole `Swiat istnieje` w odpowiedzi na `system` służy wyłącznie do kontroli spójności i rozstrzygania niejednoznacznych godzin przy zmianie czasu. WWW odlicza sekundy lokalnie, odświeża publiczny nagłówek co 30 sekund i po powrocie do karty. Po rozłączeniu wszystkich klientów zegar nadal działa. Wykrycie nowej Apokalipsy wymaga kolejnej odpowiedzi na `system`.
 - **Prywatność.** Publiczne są tylko dane nagłówka (`GET /ui/world.json`). Szczegółowy Kalendarz, lista świąt, historia, diagnostyka i ustawienia wymagają dotychczasowych uprawnień. Gdy `CALENDAR_ENABLED=false`, nagłówek i publiczne dane są wyłączone.
@@ -150,7 +156,7 @@ W Kalendarzu na WWW oraz w wiadomości **Zegar Arkadii** na kanale kalendarza Di
 
 **Zbieranie danych.** Przy odświeżaniu kalendarza połączony profil z rozpoznaną postacią i włączonym automatem sprawdza, czy od ostatniego pomiaru minęło 30 minut. Serwer przydziela zadanie jednemu profilowi na minutę. Przy braku odpowiedzi inny profil może spróbować ponownie. Bez zalogowanych graczy pomiary się zatrzymują. Mudlet przesyła cztery wartości z odpowiedzi na `system`. Serwer odczytuje daty według Europe/Warsaw, sprawdza je z czasem istnienia świata i odrzuca spóźnione lub niespójne dane.
 
-**Prognoza.** Tempo w punktach procentowych na dobę rzeczywistą wyznacza regresja liniowa z maksymalnie 72 godzin bieżącego cyklu. Potrzebne są co najmniej dwa pomiary oddalone o co najmniej 6 godzin. W każdym kwadransie zostaje ostatni odczyt. Przy dodatnim trendzie i wzroście od początku badanego okresu termin liczymy od ostatniego pomiaru, dodając różnicę do progu podzieloną przez tempo. Prognozę wstrzymujemy po 6 godzinach bez pomiaru. Przekroczony termin wymaga potwierdzenia, a wynik wykraczający poza 60 dni pokazujemy jako „Ponad 60 dni”.
+**Trend z pomiarów.** Regresja liniowa z maksymalnie 72 godzin bieżącego cyklu pokazuje obserwowane tempo w pkt proc. na dobę rzeczywistą. Potrzebne są co najmniej dwa pomiary oddalone o co najmniej 6 godzin. W każdym kwadransie zostaje ostatni odczyt. Trend służy wyłącznie do porównania ze średnią od odrodzenia. Prognozę wstrzymujemy po 6 godzinach bez pomiaru. Przekroczony termin wymaga potwierdzenia, a wynik wykraczający poza 60 dni pokazujemy jako „Ponad 60 dni”.
 
 **Interpretacja.** Progi 94% i 95% wyznaczają orientacyjny przedział Apokalipsy. Termin 100% zakłada dalszy wzrost bez restartu. Dodatkowo zawsze podajemy daty 14 i 15 dób od odrodzenia. To osobny punkt odniesienia, dostępny już po pierwszym odczycie. Serwer nie zakłada zerowego zużycia pamięci po starcie.
 

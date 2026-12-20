@@ -83,7 +83,9 @@ type WorldView struct {
 	Count         int           `json:"count"`
 	TrendCount    int           `json:"trend_count"`
 	Span          int64         `json:"span"`
-	Rate          *float64      `json:"rate,omitempty"`
+	Rate          *float64      `json:"rate,omitempty"` // Since restart, used for all targets.
+	ObservedRate  *float64      `json:"observed_rate,omitempty"`
+	Observation   string        `json:"observation,omitempty"`
 	Note          string        `json:"note"`
 	Stale         bool          `json:"stale"`
 	TypicalFrom   int64         `json:"typical_from"`
@@ -224,47 +226,55 @@ func (w worldState) view(now int64, details bool) *WorldView {
 		recent = recent[1:]
 	}
 	v.Span, v.TrendCount = last.At-recent[0].At, len(recent)
-	v.Rate = worldRate(recent)
 	v.Stale = now-last.At > 6*3600
-	// The percentage describes the instant of the reading, not the current
-	// page view. Keep this estimate out of the samples and archived statistics.
+	// Recent changes are diagnostic only. A plateau or a drop over a few
+	// hours must not replace the estimate for the entire cycle.
+	if !v.Stale {
+		v.ObservedRate = worldRate(recent)
+		if v.ObservedRate != nil {
+			delta := last.Percent - recent[0].Percent
+			v.Observation = fmt.Sprintf("%s · zmiana %d pkt proc. w %d godz. %02d min",
+				rateLabel(v.ObservedRate), delta, v.Span/3600, v.Span/60%60)
+		} else {
+			v.Observation = "Potrzeba co najmniej dwóch pomiarów w odstępie 6–72 godz."
+		}
+	}
+
+	// Use the measured lifetime even when the page is opened much later.
+	// Never insert the configured baseline into observations or history.
 	growth := float64(last.Percent) - w.initialPercent()
-	if age := last.At - w.BornAt; v.Rate == nil && age > 0 && growth > 0 && !v.Stale {
+	if age := last.At - w.BornAt; age > 0 && growth > 0 && !v.Stale {
 		rate := growth * realDay / float64(age)
 		v.Rate, v.Estimated = &rate, true
 	}
-	project := false
+	initial := strings.Replace(fmt.Sprint(w.initialPercent()), ".", ",", 1)
 	switch {
 	case v.Stale:
 		v.Note = "Pomiar starszy niż 6 h. Wpisz system w Mudlecie."
 	case last.Percent == 100:
 		v.Note = "Ciemność opanowała cały świat."
 	case v.Rate == nil:
-		v.Note = "Brak danych do obliczenia tempa wzrostu Ciemności."
-	case v.Estimated:
-		initial := strings.Replace(fmt.Sprint(w.initialPercent()), ".", ",", 1)
-		v.Note = "Wstępny szacunek od odrodzenia. Przyjęto " + initial + "% Ciemności na początku cyklu."
-		project = true
-	case *v.Rate <= 0 || last.Percent <= recent[0].Percent:
-		v.Note = "Brak wyraźnego wzrostu. Prognoza wstrzymana."
+		v.Note = "Czekamy na pomiar po odrodzeniu powyżej poziomu początkowego (" + initial + "%)."
 	default:
-		v.Note = ""
-		project = true
+		v.Note = "Prognoza według średniego tempa od odrodzenia. Przyjęto " + initial + "% Ciemności na starcie."
 	}
 	for _, percent := range []int{94, 95, 100} {
 		t := WorldTarget{Percent: percent, Label: "Brak prognozy"}
 		switch {
 		case percent <= last.Percent:
 			t.Label = "Osiągnięto w pomiarze"
-		case project:
+		case v.Rate != nil:
 			// Anchor to the actual reading, never to the time the page was viewed.
-			eta := last.At + int64(math.Round(float64(percent-last.Percent)*realDay / *v.Rate))
+			remaining := float64(percent-last.Percent) * realDay / *v.Rate
+			if remaining > 60*realDay {
+				t.Label = "Ponad 60 dni"
+				break
+			}
+			eta := last.At + int64(math.Round(remaining))
 			switch {
 			case eta <= now:
 				t.Expired = true
 				t.Label = "Potrzebny nowy pomiar"
-			case eta-last.At > 60*realDay:
-				t.Label = "Ponad 60 dni"
 			default:
 				t.At = eta
 				t.Label = ""
@@ -285,10 +295,14 @@ func (w worldState) view(now int64, details bool) *WorldView {
 }
 
 func (v WorldView) RateLabel() string {
-	if v.Rate == nil {
+	return rateLabel(v.Rate)
+}
+
+func rateLabel(rate *float64) string {
+	if rate == nil {
 		return "—"
 	}
-	return strings.Replace(fmt.Sprintf("%+.2f pkt proc./dobę", *v.Rate), ".", ",", 1)
+	return strings.Replace(fmt.Sprintf("%+.2f pkt proc./dobę", *rate), ".", ",", 1)
 }
 
 func (v WorldView) Uptime() string {

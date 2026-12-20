@@ -58,9 +58,10 @@
         <div class="world-data">
           <div><small>Ostatnia Apokalipsa</small><strong data-w="born">{{date $zone .BornAt}}</strong></div>
           <div><small>Świat istnieje</small><strong data-w="uptime">{{.Uptime}}</strong></div>
-          <div><small data-w="rateLabel">{{if .Estimated}}Tempo od odrodzenia · szacunek{{else}}Tempo zmian{{end}}</small><strong data-w="rate">{{.RateLabel}}</strong></div>
+          <div><small>Średnie tempo od odrodzenia</small><strong data-w="rate">{{.RateLabel}}</strong></div>
           <div><small>Ostatni pomiar</small><strong data-w="measured">{{date $zone .MeasuredAt}}</strong></div>
         </div>
+        <p class="world-meta" data-w="trend" {{if not .Observation}}hidden{{end}}>Trend z pomiarów · <span data-w="observation">{{.Observation}}</span></p>
       </div>
     </div>
     <div data-world-loaded {{if not .BornAt}}hidden{{end}}>
@@ -79,11 +80,11 @@
     <p class="world-meta" data-w="stats"></p>
     <svg class="world-plot" role="img" aria-label="Postępy Ciemności od ostatniej Apokalipsy"></svg>
     <div class="bar"><small data-w="first"></small><small data-w="last"></small></div>
-    <p class="world-meta">Wstępny szacunek korzysta z wartości Ciemności po odrodzeniu. Po zebraniu pomiarów obejmujących co najmniej 6 godzin prognoza korzysta z trendu z ostatnich 72 godzin. Apokalipsa może nastąpić wcześniej.</p>
+    <p class="world-meta">Średnie tempo to przyrost Ciemności ponad poziom początkowy podzielony przez czas od odrodzenia do ostatniego pomiaru. Trend z pomiarów obejmuje do 72 godzin i służy wyłącznie do porównania. Po 6 godzinach bez odczytu prognoza zostaje wstrzymana.</p>
     <h3>Poprzednie cykle</h3>
     <p class="world-meta" data-w="noHistory">Historia pojawi się po kolejnym odrodzeniu świata.</p>
     <div class="table-wrap" data-w="history" hidden>
-      <table><thead><tr><th>Odrodzenie</th><th>Następny znany restart</th><th>Ostatni pomiar</th><th>Maksimum</th><th>Tempo w cyklu</th><th>Pomiary</th></tr></thead><tbody></tbody></table>
+      <table><thead><tr><th>Odrodzenie</th><th>Następny znany restart</th><th>Ostatni pomiar</th><th>Maksimum</th><th>Trend z pomiarów w cyklu</th><th>Pomiary</th></tr></thead><tbody></tbody></table>
     </div>
   </details>
 </section>

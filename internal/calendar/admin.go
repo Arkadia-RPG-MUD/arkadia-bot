@@ -107,7 +107,7 @@ var solarPage=template.Must(template.New("solar").Funcs(template.FuncMap{"before
 <section id="darkness">
  <div><h2>Ciemność po odrodzeniu świata</h2>
  <p>Tuż po Apokalipsie Ciemność zwykle opanowuje 4–6% świata. Domyślna wartość to 5%.</p>
- <small>Wartość wspólna dla obu domen. Wpływa tylko na wstępny szacunek, do zebrania 6 godzin pomiarów.</small></div>
+ <small>Wspólna dla obu domen. Służy do prognozowania Apokalipsy przez cały cykl. Zmiana tej wartości nie wpływa na trend z pomiarów.</small></div>
  <form method="post" action="/admin/calendar?domain={{.Domain}}">
   <input type="hidden" name="csrf" value="{{.CSRF}}"><input type="hidden" name="action" value="initial">
   <label>Po odrodzeniu (%)<input type="number" inputmode="decimal" min="0" max="100" step="0.1" required name="initial_percent" value="{{.Initial}}"></label>

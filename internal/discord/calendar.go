@@ -69,7 +69,7 @@ func worldEmbed(w *calendar.WorldView) M {
 		description += fmt.Sprintf("  ·  maksimum **%d%%**", w.Peak)
 	}
 	if w.Rate != nil {
-		description += "  ·  **" + w.RateLabel() + "**"
+		description += "\nŚrednie tempo od odrodzenia  **" + w.RateLabel() + "**"
 	}
 	card := M{"title": fmt.Sprintf("%s  Ciemność opanowała %d%% świata", icon, w.Percent), "color": color, "description": description}
 	var lines []string
@@ -99,8 +99,8 @@ func worldEmbed(w *calendar.WorldView) M {
 	}
 	fields = append(fields, M{"name": "14–15 dni od odrodzenia", "value": fmt.Sprintf("<t:%d:d> – <t:%d:d>", w.TypicalFrom, w.TypicalTo), "inline": true})
 	card["fields"] = fields
-	if w.Rate != nil && !w.Estimated && !w.Stale {
-		card["footer"] = M{"text": fmt.Sprintf("Trend z pomiarów  •  %d próbek  •  %d godz. %02d min", w.TrendCount, w.Span/3600, w.Span/60%60)}
+	if w.Observation != "" {
+		card["footer"] = M{"text": "Trend z pomiarów  •  " + w.Observation}
 	}
 	return card
 }

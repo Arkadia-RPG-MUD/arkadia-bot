@@ -158,15 +158,16 @@
     world.querySelector("progress").value = w.percent;
     put(field("born"),dateTime(w.born_at));
     put(field("measured"),dateTime(w.measured_at));
-    put(field("rateLabel"),w.estimated ? "Tempo od odrodzenia · szacunek" : "Tempo zmian");
     put(field("rate"),rate(w.rate));
+    field("trend").hidden = !w.observation;
+    put(field("observation"),w.observation || "");
     put(field("typical"),webDate(w.typical_from,false)+" – "+webDate(w.typical_to,false));
     put(field("note"),w.note);
     for (const t of w.targets) {
       put(world.querySelector('[data-target="'+t.percent+'"]'),t.at ? webDate(t.at,true) : t.label);
     }
     put(field("stats"),"Pomiary w cyklu: "+w.count+"  ·  maksimum: "+w.peak+
-      "%  ·  pomiary w obliczeniach: "+w.trend_count+"  ·  okres: "+worldUptime(w.span));
+      "%  ·  pomiary w oknie trendu: "+w.trend_count+"  ·  okres: "+worldUptime(w.span));
     series = w.chart || [];
     put(field("first"),series.length ? dateTime(series[0].at)+" · "+series[0].percent+"%" : "");
     put(field("last"),series.length>1 ? dateTime(w.measured_at)+" · "+w.percent+"%" : "");

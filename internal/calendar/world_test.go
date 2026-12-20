@@ -143,11 +143,11 @@ func TestWorldRegressionAndProjection(t *testing.T) {
 		{At: base - 12*3600, Percent: 52}, {At: base - 6*3600, Percent: 54}, {At: base, Percent: 56},
 	}}
 	v := w.view(base, false)
-	if v.Rate == nil || math.Abs(*v.Rate-8) > 1e-8 || v.TrendCount != 3 || v.Span != 12*3600 {
+	if v.Rate == nil || *v.Rate != 51.0/8 || v.ObservedRate == nil || math.Abs(*v.ObservedRate-8) > 1e-8 || v.TrendCount != 3 || v.Span != 12*3600 {
 		t.Fatal(v)
 	}
 	for i, target := range []int{94, 95, 100} {
-		expected := base + int64(target-56)*realDay/8
+		expected := base + int64(math.Round(float64(target-56)*8*realDay/51))
 		if got := v.Targets[i]; got.Percent != target || got.At != expected || w.view(base+300, false).Targets[i].At != expected {
 			t.Fatal(got, expected)
 		}
@@ -160,7 +160,7 @@ func TestWorldRegressionAndProjection(t *testing.T) {
 		hours        int
 	}{{60, 56, 6}, {56, 56, 6}} {
 		w.Points = []worldPoint{{At: base - int64(test.hours*3600), Percent: test.prev}, {At: base, Percent: test.latest}}
-		if got := w.view(base, false); got.Note == "" || got.Targets[0].At != 0 {
+		if got := w.view(base, false); got.ObservedRate == nil || *got.ObservedRate > 0 || got.Targets[0].At != v.Targets[0].At {
 			t.Fatal(got)
 		}
 	}
@@ -180,7 +180,7 @@ func TestSystemNewCycleAndRollback(t *testing.T) {
 	p["uptime"] = "7 dni 10 godzin 38 minut 32 sekundy"
 	p["darkness"] = "58"
 	second := recordWorld(t, s, p)
-	if second.Count != 2 || second.Rate == nil || *second.Rate != 8 {
+	if second.Count != 2 || second.Rate == nil || second.ObservedRate == nil || *second.ObservedRate != 8 {
 		t.Fatal(second)
 	}
 	*now = now.Add(10 * time.Second)

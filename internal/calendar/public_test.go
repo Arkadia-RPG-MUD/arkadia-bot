@@ -47,29 +47,31 @@ func TestWorldAgeAndInitialEstimate(t *testing.T) {
 	p["local_time"] = "Cz, 17 XII 2026, 21:19:46"
 	p["darkness"] = "58"
 	actual := recordWorld(t, s, p)
-	if actual.Estimated || actual.Rate == nil || math.Abs(*actual.Rate-6.4) > 1e-7 {
-		t.Fatal("missing observed trend", actual)
+	if !actual.Estimated || actual.Rate == nil || math.Abs(*actual.Rate-52.*realDay/(621512+27000)) > 1e-7 ||
+		actual.ObservedRate == nil || math.Abs(*actual.ObservedRate-6.4) > 1e-7 {
+		t.Fatal("cycle estimate and observed trend must coexist", actual)
 	}
 	if err := s.setInitialPercent(4.5); err != nil {
 		t.Fatal(err)
 	}
 	v = s.Views()[0].World
-	if v.Estimated || *v.Rate != *actual.Rate || v.Targets[0] != actual.Targets[0] {
-		t.Fatal("starting level distorted the real statistics", v)
+	if !v.Estimated || v.Rate == nil || *v.Rate <= *actual.Rate || v.Targets[0].At >= actual.Targets[0].At ||
+		v.ObservedRate == nil || *v.ObservedRate != *actual.ObservedRate {
+		t.Fatal("only the restart estimate should change", v)
 	}
 	*now = now.Add(2 * time.Minute)
 	p["born"] = "Cz, 17 XII 2026, 21:20:00"
 	p["local_time"] = "Cz, 17 XII 2026, 21:21:46"
 	p["darkness"] = "4"
 	v = recordWorld(t, s, p)
-	if v.UptimeSeconds != 106 || v.Rate != nil || v.Targets[0].At != 0 || s.world.initialPercent() != 4.5 {
+	if v.UptimeSeconds != 106 || v.Rate != nil || v.ObservedRate != nil || v.Targets[0].At != 0 || s.world.initialPercent() != 4.5 {
 		t.Fatal("cycle reset or invalid growth", v)
 	}
 	restarted, err := Open(s.path, s.zone)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if restarted.world.initialPercent() != 4.5 || len(restarted.world.History) != 1 || *restarted.world.History[0].Rate != *actual.Rate {
+	if restarted.world.initialPercent() != 4.5 || len(restarted.world.History) != 1 || *restarted.world.History[0].Rate != *actual.ObservedRate {
 		t.Fatal("lost configuration or history")
 	}
 }
