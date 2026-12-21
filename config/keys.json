@@ -1,450 +1,361 @@
 [
   {
     "name": "archaiczna elfia spinka pogrzebowa",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "region": "Ishtar",
+    "location_id": "21503",
+    "description": "Obok Osady / Południowa Temeria"
   },
   {
     "name": "biala pachnaca karteczka",
-    "location_id": "",
+    "kind": "key",
     "region": "Ishtar",
-    "description": "Wiezienie - Baccalla (polelfka)",
-    "kind": "key"
+    "description": "Wiezienie - Baccalla (polelfka)"
   },
   {
     "name": "brudny kawalek pergaminu",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "description": "Swiatynia Skavenow pod Nuln"
   },
   {
     "name": "czarny obsydianowy klucz",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "region": "Ishtar",
+    "location_id": "25327",
+    "description": "Wieża obsydianowa"
   },
   {
     "name": "dlugi grafitowy klucz",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "region": "Imperium",
+    "description": "Wieża - Góry Krańca Świata"
   },
   {
     "name": "dlugi skomplikowany klucz",
-    "location_id": "",
+    "kind": "key",
     "region": "Ishtar",
-    "description": "Wieza Zywiolow - Tretogor",
-    "kind": "key"
+    "location_id": "2835",
+    "description": "Wieza Zywiolow - Tretogor"
   },
   {
     "name": "dlugi stalowy klucz",
-    "location_id": "",
-    "region": "",
-    "description": "",
     "kind": "key"
   },
   {
     "name": "duzy ciezki klucz",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "description": "Seth w Wissenlandzie"
   },
   {
     "name": "duzy pordzewialy klucz",
-    "location_id": "",
-    "region": "",
-    "description": "",
     "kind": "key"
   },
   {
     "name": "duzy rzezbiony klucz",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "description": "Saurgl"
   },
   {
     "name": "duzy stalowy klucz",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "description": "Kultysci w Gorach Czarnych"
   },
   {
     "name": "duzy zardzewialy klucz",
-    "location_id": "",
-    "region": "",
-    "description": "",
     "kind": "key"
   },
   {
     "name": "fragment koralowej plaskorzezby z rybim ogonem",
-    "location_id": "",
+    "kind": "key",
     "region": "Ishtar",
-    "description": "Ryboludzie - Skellige/Brugge",
-    "kind": "key"
+    "location_id": "25285",
+    "description": "Ryboludzie - Skellige/Brugge"
   },
   {
     "name": "fragment pergaminu",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "description": "Kurhan na bagnach"
   },
   {
     "name": "grafitowa czesc klucza",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "region": "Imperium",
+    "description": "1/3 częsci dla klucza: dlugi grafitowy klucz"
   },
   {
     "name": "grafitowe ucho klucza",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "region": "Imperium",
+    "description": "1/3 częsci dla klucza: dlugi grafitowy klucz"
   },
   {
     "name": "grafitowy jezyk klucza",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "region": "Imperium",
+    "description": "1/3 częsci dla klucza: dlugi grafitowy klucz"
   },
   {
     "name": "gruby ciezki klucz",
-    "location_id": "",
+    "kind": "key",
     "region": "Ishtar",
-    "description": "Kurhan - Lyria",
-    "kind": "key"
+    "location_id": "4167",
+    "description": "Kurhan - Lyria"
   },
   {
     "name": "gruby zdobiony klucz z roslinnym wzorem",
-    "location_id": "",
+    "kind": "key",
     "region": "Ishtar",
-    "description": "Druidzi - Brugge",
-    "kind": "key"
+    "location_id": "12959",
+    "description": "Druidka - Brugge"
   },
   {
     "name": "jadeitowa pieczec",
-    "location_id": "",
+    "kind": "key",
     "region": "Ishtar",
-    "description": "Fort - Lyria",
-    "kind": "key"
+    "location_id": "19734",
+    "description": "Dół fortu w Lyrii - Trolle"
   },
   {
     "name": "kosciany klucz",
-    "location_id": "",
-    "region": "",
-    "description": "",
     "kind": "key"
   },
   {
     "name": "krasnoludzka runiczna pieczec",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "region": "Ishtar",
+    "location_id": "25234",
+    "description": "Gnshin - Południowy Mahakam (przy trollicy)"
   },
   {
     "name": "lewa czesc kamiennej pieczeci",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "region": "Ishtar",
+    "description": "1/2 częsci: krasnoludzka runiczna pieczec"
   },
   {
     "name": "lsniacy zelazny klucz",
-    "location_id": "",
+    "kind": "key",
     "region": "Imperium",
-    "description": "Nekromanta Tilea",
-    "kind": "key"
+    "description": "Nekromanta Tilea"
   },
   {
     "name": "mosiezny krasnoludzki klucz ze zdobieniami",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "description": "Nieumarli ZT"
   },
   {
     "name": "mosiezny wielki klucz",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "description": "Baron w Bretonii"
   },
   {
     "name": "nieduza zapieczetowana koperta",
-    "location_id": "",
-    "region": "",
-    "description": "",
     "kind": "key"
   },
   {
     "name": "nieduzy klucz z herbem",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "region": "Imperium",
+    "description": "Blekitnokrwisci"
   },
   {
     "name": "niewielka dziesiecioramienna gwiazda z mosiadzu",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "region": "Imperium",
+    "description": "Kurhan Mumii pod Varieno"
   },
   {
     "name": "niewielka karteczka",
-    "location_id": "",
-    "region": "",
-    "description": "",
     "kind": "key"
   },
   {
     "name": "niewielka zamoczona karteczka",
-    "location_id": "",
+    "kind": "key",
     "region": "Ishtar",
-    "description": "Igor (Jaskinia zbójów) -  Baccala",
-    "kind": "key"
+    "description": "Igor (Jaskinia zbójów) -  Baccala"
   },
   {
     "name": "niewielki miedziany kluczyk",
-    "location_id": "",
-    "region": "",
-    "description": "",
     "kind": "key"
   },
   {
     "name": "niewielki srebrny klucz",
-    "location_id": "",
-    "region": "",
-    "description": "",
     "kind": "key"
   },
   {
     "name": "pekniety osmioscienny klejnot",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "description": "ogrod parravon"
   },
   {
     "name": "pieciokatna srebrna rozdzka",
-    "location_id": "",
-    "region": "",
-    "description": "",
     "kind": "key"
   },
   {
     "name": "podluzny srebrny kluczyk",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "description": "Demon w Wezendorfie"
   },
   {
     "name": "pomieta przepustka",
-    "location_id": "",
+    "kind": "key",
     "region": "Ishtar",
-    "description": "Wiezienie - Maribor (placzka)",
-    "kind": "key"
+    "description": "Wiezienie - Maribor (placzka)"
   },
   {
     "name": "popekana runiczna tabliczka",
-    "location_id": "",
+    "kind": "key",
     "region": "Ishtar",
-    "description": "Raon Amorgoth - Blaviken",
-    "kind": "key"
+    "location_id": "4018",
+    "description": "Raon Amorgoth - Blaviken"
   },
   {
     "name": "pordzewialy archaiczny klucz",
-    "location_id": "",
+    "kind": "key",
     "region": "Ishtar",
-    "description": "Ruiny - Rinde",
-    "kind": "key"
+    "location_id": "25231",
+    "description": "Ruiny - Rinde"
   },
   {
     "name": "prawa czesc kamiennej pieczeci",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "region": "Ishtar",
+    "description": "1/2 częsci: krasnoludzka runiczna pieczec"
   },
   {
     "name": "rezonujaca pieciokatna rozdzka",
-    "location_id": "",
-    "region": "",
-    "description": "",
     "kind": "key"
   },
   {
-    "name": "rozmieczony zbutwialy pergamin",
-    "location_id": "",
+    "name": "rozmiekczony zbutwialy pergamin",
+    "kind": "key",
     "region": "Ishtar",
-    "description": "Zatopiony wrak - morze Baccalla",
-    "kind": "key"
+    "description": "Zatopiony wrak - morze Baccalla"
   },
   {
     "name": "skomplikowany klucz ze szklanym zbiorniczkiem",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "description": "Portale"
   },
   {
     "name": "skorzasty siny pecherz",
-    "location_id": "",
+    "kind": "key",
     "region": "Ishtar",
-    "description": "Formity - Sine",
-    "kind": "key"
+    "description": "Formity - Sine"
   },
   {
     "name": "srebrna pieciokatna rozdzka",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "description": "Marcus"
   },
   {
     "name": "srebrny ciezki klucz",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "description": "podziemia Parravon"
   },
   {
     "name": "stalowy dlugi klucz",
-    "location_id": "",
-    "region": "",
-    "description": "",
     "kind": "key"
   },
   {
     "name": "stalowy zardzewialy klucz",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "description": "Utopce"
   },
   {
     "name": "starozytny elfi pergamin",
-    "location_id": "",
+    "kind": "key",
     "region": "Ishtar",
-    "description": "Grobowiec - Brokilon",
-    "kind": "key"
+    "location_id": "19669",
+    "description": "Grobowiec - Brokilon"
   },
   {
     "name": "stary rycerski sygnet",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "description": "Wampiry"
   },
   {
     "name": "szklany klucz",
-    "location_id": "",
+    "kind": "key",
     "region": "Imperium/Ishtar",
-    "description": "Skarbiec portalowy(Wieza golemow - Imperium(1)/Wieza - Blaviken(1)/Swiatynia - Sine(3))",
-    "kind": "key"
+    "location_id": "22782",
+    "description": "Skarbiec portalowy(Wieza golemow - Imperium(1)/Wieza - Blaviken(1)/Swiatynia - Sine(3))"
   },
   {
     "name": "urwany margines ksiazki",
-    "location_id": "",
-    "region": "",
-    "description": "",
     "kind": "key"
   },
   {
     "name": "wielki kamienny klucz",
-    "location_id": "",
+    "kind": "key",
     "region": "Ishtar",
-    "description": "Lodowy smok - Mahakam",
-    "kind": "key"
+    "location_id": "19514",
+    "description": "Lodowy smok - Mahakam"
   },
   {
     "name": "wielki stylizowany klucz",
-    "location_id": "",
+    "kind": "key",
     "region": "Ishtar",
-    "description": "Kurhan/Nadrzecze - Temeria - Czarnotrup",
-    "kind": "key"
+    "location_id": "24409",
+    "description": "Kurhan/Nadrzecze - Temeria - Czarnotrup"
   },
   {
     "name": "wielobarwny orczy fetysz",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "region": "Imperium",
+    "description": "Trolle opalowe. Averland"
   },
   {
     "name": "zagubiony list",
-    "location_id": "",
+    "kind": "key",
     "region": "Ishtar",
-    "description": "Sejf - Puszcza",
-    "kind": "key"
+    "location_id": "9324",
+    "description": "Sejf - Puszcza"
   },
   {
     "name": "zardzewialy duzy klucz",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "description": "Kanaly Quenelles"
   },
   {
     "name": "zdobiony krysztalowy flakonik",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "description": "Wiedzmy Druchii"
   },
   {
     "name": "zelazny ciezki klucz",
-    "location_id": "",
+    "kind": "key",
     "region": "Ishtar",
-    "description": "Wieza Pajaka - Sine (niespokojny blady gnom)",
-    "kind": "key"
+    "description": "Wieza Pajaka - Sine (niespokojny blady gnom)"
   },
   {
     "name": "zelazny klucz",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "region": "Ishtar",
+    "description": "Zawsze jest w Roan i tylko tam jest używany."
   },
   {
     "name": "zelazny kluczyk z kogucim uchem",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "description": "kuferek szamana wsiowych"
   },
   {
     "name": "zelazny owalny klucz",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "region": "Ishtar",
+    "location_id": "12605",
+    "description": "Arond"
   },
   {
     "name": "zloty klucz",
-    "location_id": "",
+    "kind": "key",
     "region": "Ishtar",
-    "description": "Kurhan - Brokilon",
-    "kind": "key"
+    "location_id": "19602",
+    "description": "Kurhan - Brokilon"
   },
   {
     "name": "zlowrogi zelazny klucz",
-    "location_id": "",
-    "region": "",
-    "description": "",
-    "kind": "key"
+    "kind": "key",
+    "description": "Grobowiec Taragorna"
   }
 ]
