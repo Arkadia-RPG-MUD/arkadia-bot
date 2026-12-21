@@ -15,6 +15,7 @@
   {
     "name": "brudny kawalek pergaminu",
     "kind": "key",
+    "region": "Imperium",
     "description": "Swiatynia Skavenow pod Nuln"
   },
   {
@@ -44,6 +45,7 @@
   {
     "name": "duzy ciezki klucz",
     "kind": "key",
+    "region": "Imperium",
     "description": "Seth w Wissenlandzie"
   },
   {
@@ -53,16 +55,20 @@
   {
     "name": "duzy rzezbiony klucz",
     "kind": "key",
+    "region": "Imperium",
     "description": "Saurgl"
   },
   {
     "name": "duzy stalowy klucz",
     "kind": "key",
+    "region": "Imperium",
     "description": "Kultysci w Gorach Czarnych"
   },
   {
     "name": "duzy zardzewialy klucz",
-    "kind": "key"
+    "kind": "key",
+    "region": "Imperium",
+    "description": "Twierdza Chosu"
   },
   {
     "name": "fragment koralowej plaskorzezby z rybim ogonem",
@@ -74,6 +80,7 @@
   {
     "name": "fragment pergaminu",
     "kind": "key",
+    "region": "Imperium",
     "description": "Kurhan na bagnach"
   },
   {
@@ -117,7 +124,9 @@
   },
   {
     "name": "kosciany klucz",
-    "kind": "key"
+    "kind": "key",
+    "region": "Imperium",
+    "description": "Druhii"
   },
   {
     "name": "krasnoludzka runiczna pieczec",
@@ -141,11 +150,13 @@
   {
     "name": "mosiezny krasnoludzki klucz ze zdobieniami",
     "kind": "key",
+    "region": "Imperium",
     "description": "Nieumarli ZT"
   },
   {
     "name": "mosiezny wielki klucz",
     "kind": "key",
+    "region": "Imperium",
     "description": "Baron w Bretonii"
   },
   {
@@ -166,7 +177,9 @@
   },
   {
     "name": "niewielka karteczka",
-    "kind": "key"
+    "kind": "key",
+    "region": "Imperium",
+    "description": "wieza Khaina"
   },
   {
     "name": "niewielka zamoczona karteczka",
@@ -194,6 +207,7 @@
   {
     "name": "podluzny srebrny kluczyk",
     "kind": "key",
+    "region": "Imperium",
     "description": "Demon w Wezendorfie"
   },
   {
@@ -260,6 +274,7 @@
   {
     "name": "stalowy zardzewialy klucz",
     "kind": "key",
+    "region": "Imperium",
     "description": "Utopce"
   },
   {
@@ -315,6 +330,7 @@
   {
     "name": "zardzewialy duzy klucz",
     "kind": "key",
+    "region": "Imperium",
     "description": "Kanaly Quenelles"
   },
   {
@@ -356,6 +372,7 @@
   {
     "name": "zlowrogi zelazny klucz",
     "kind": "key",
+    "region": "Imperium",
     "description": "Grobowiec Taragorna"
   }
 ]
